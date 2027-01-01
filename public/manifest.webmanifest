@@ -1,0 +1,19 @@
+{
+  "name": "MyWork — Teaching & Bakery",
+  "short_name": "MyWork",
+  "description": "Ruang kerja privat untuk Teaching Planner dan manajemen toko kue keluarga.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#264653",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

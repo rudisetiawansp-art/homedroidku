@@ -1,0 +1,23 @@
+Validation report
+=================
+
+Database engine used for validation: Python sqlite3 (standard-library SQLite binding in the active runtime).
+Validation date: 2027-01-01.
+
+Checks performed:
+- Applied 000_meta.sql through 005_ai.sql in filename order to an empty in-memory SQLite database.
+- All six SQL files executed without syntax errors.
+- 32 tables created.
+- PRAGMA foreign_key_check returned no rows.
+- Confirmed fixed-point quantity columns are INTEGER fields:
+  order_items.quantity_milli
+  production_tasks.planned_quantity_milli / completed_quantity_milli
+  ingredients.minimum_stock_milli
+  recipes.output_quantity_milli
+  recipe_items.quantity_milli
+  purchase_items.quantity_milli
+  production_consumptions.quantity_used_milli
+  stock_movements.quantity_delta_milli
+
+Scope limitation:
+This validates SQLite syntax and foreign-key consistency only. It does not validate application authorization, business transactions, PHP runtime compatibility, Homedroid persistence, backups, or restore behavior.

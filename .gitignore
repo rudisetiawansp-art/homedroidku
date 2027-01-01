@@ -1,0 +1,10 @@
+/vendor/
+/.env
+/storage/
+/*.sqlite
+/*.sqlite-wal
+/*.sqlite-shm
+/backups/
+/.phpunit.cache/
+.DS_Store
+Thumbs.db

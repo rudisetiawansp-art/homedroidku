@@ -1,0 +1,110 @@
+erDiagram
+    USERS ||--o{ TASKS : creates
+    USERS ||--o{ CALENDAR_EVENTS : creates
+    USERS ||--o{ DOCUMENTS : owns
+    USERS ||--o{ AUDIT_LOGS : performs
+    USERS ||--o{ LESSON_PLANS : authors
+    USERS ||--o{ TEACHING_JOURNALS : records
+    USERS ||--o{ ORDERS : creates
+    USERS ||--o{ ORDER_PAYMENTS : receives
+    USERS ||--o{ PRODUCTION_TASKS : assigns
+    USERS ||--o{ AI_USAGE_LOGS : uses
+
+    ACADEMIC_PERIODS ||--o{ TEACHING_SCHEDULES : groups
+    SUBJECTS ||--o{ TEACHING_SCHEDULES : schedules
+    CLASSES ||--o{ TEACHING_SCHEDULES : assigned
+    TEACHING_SCHEDULES o|--o{ LESSON_PLANS : informs
+    LESSON_PLANS o|--o{ TEACHING_JOURNALS : reflected_in
+
+    CUSTOMERS ||--o{ ORDERS : places
+    PRODUCT_CATEGORIES o|--o{ PRODUCTS : classifies
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS o|--o{ ORDER_ITEMS : snapshot_of
+    ORDERS ||--o{ ORDER_PAYMENTS : paid_by
+    ORDERS ||--o{ PRODUCTION_TASKS : schedules
+    ORDER_ITEMS ||--o| PRODUCTION_TASKS : produced_as
+
+    PRODUCTS ||--o{ RECIPES : has_versions
+    RECIPES ||--|{ RECIPE_ITEMS : contains
+    INGREDIENTS ||--o{ RECIPE_ITEMS : used_in
+    INGREDIENT_PURCHASES ||--|{ PURCHASE_ITEMS : contains
+    INGREDIENTS ||--o{ PURCHASE_ITEMS : purchased
+    INGREDIENT_PURCHASES ||--o{ INGREDIENT_PURCHASE_PAYMENTS : paid_by
+    PRODUCTION_TASKS ||--o{ PRODUCTION_CONSUMPTIONS : consumes
+    INGREDIENTS ||--o{ PRODUCTION_CONSUMPTIONS : consumed
+    INGREDIENTS ||--o{ STOCK_MOVEMENTS : tracked_by
+
+    USERS {
+      int id PK
+      text full_name
+      text username UK
+      text password_hash
+      text role
+    }
+    TASKS {
+      int id PK
+      int created_by FK
+      text module
+      text visibility
+      text status
+      text due_at
+    }
+    CALENDAR_EVENTS {
+      int id PK
+      int created_by FK
+      text module
+      text visibility
+      text starts_at
+    }
+    CUSTOMERS {
+      int id PK
+      text name
+      text phone
+    }
+    ORDERS {
+      int id PK
+      text order_no UK
+      int customer_id FK
+      text pickup_at
+      text status
+    }
+    ORDER_ITEMS {
+      int id PK
+      int order_id FK
+      int product_id FK
+      text product_name_snapshot
+      int unit_price
+      int line_total
+    }
+    ORDER_PAYMENTS {
+      int id PK
+      int order_id FK
+      int amount
+      text status
+      text paid_at
+    }
+    PRODUCTS {
+      int id PK
+      int category_id FK
+      text name
+      int selling_price
+    }
+    INGREDIENTS {
+      int id PK
+      text name
+      text base_unit
+    }
+    STOCK_MOVEMENTS {
+      int id PK
+      int ingredient_id FK
+      int quantity_delta_milli
+      text source_type
+      int source_id
+    }
+    LESSON_PLANS {
+      int id PK
+      int owner_user_id FK
+      text title
+      text plan_date
+      text status
+    }

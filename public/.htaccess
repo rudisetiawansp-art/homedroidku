@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Izinkan aset statis dan file PWA yang di-allowlist
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(assets/|manifest\.webmanifest$|sw\.js$|offline\.html$) - [L]
+
+    # Arahkan seluruh request lain ke front controller
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
